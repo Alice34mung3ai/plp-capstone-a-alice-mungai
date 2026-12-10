@@ -7,26 +7,28 @@
 
 ---
 
-## 1. Project Overview
+## 1. Project Brief (Ask)
 
-This project analyses the Brazilian E-Commerce Public Dataset by Olist to evaluate business performance, delivery efficiency, product category performance, payment behaviour and customer satisfaction.
+| | |
+|---|---|
+| **Stakeholder** | Head of Logistics and Customer Experience at Olist, a Brazilian online marketplace (scenario role for this capstone) |
+| **Business question** | Where and when do late deliveries happen, and how much customer satisfaction do they cost? |
+| **Decision it informs** | Which states and which periods to prioritise for logistics improvements and proactive delay notifications, so limited operations budget goes where it recovers the most satisfaction. |
+| **Dataset** | Brazilian E-Commerce Public Dataset by Olist (about 100,000 orders, 2016 to 2018) |
 
-The objective is to transform historical e-commerce data into meaningful business insights and practical recommendations using Python, SQL and statistical analysis.
+### Analytical questions and success measures
 
-**Main business question:**
+| # | Analytical question | Success measure | Answered in |
+|---|---|---|---|
+| 1 | What share of delivered orders arrive after the estimated delivery date, and how long does delivery take? | National late rate (%) and average delivery days, using the definition in the KPI scorecard | SQL Q4, notebook 03 |
+| 2 | Do late orders receive lower review scores, and by how much? | Hypothesis test with p-value **and** effect size reported; score gap in points | Notebook 03 (Mann-Whitney U, rank-biserial) |
+| 3 | Which states have the highest late rate? | States with 200+ orders ranked; top three named with rates compared with the national rate | SQL Q5, Q6 |
+| 4 | When does lateness peak? | Monthly late rate with 3-month average; peak month identified | SQL Q8 |
+| 5 | How much satisfaction could be recovered by fixing the worst states? | Avoidable late orders and review-score gain (upper bound) if the three worst states reached the national late rate | Notebook 03 scenario |
 
-How can an e-commerce business improve sales performance, delivery efficiency and customer satisfaction through data-driven decisions?
+Sales and category analysis (revenue, top categories, sellers) is kept as supporting context for the stakeholder, not as the main question.
 
-## 2. Project Objectives
-
-- Analyse order volume and revenue trends.
-- Evaluate delivery performance and identify delays.
-- Identify high-revenue product categories and sellers.
-- Examine customer reviews and payment behaviour.
-- Develop business KPIs and recommendations.
-- Apply data cleaning, exploratory analysis, SQL and statistical testing.
-
-## 3. Key Business Findings
+## 2. Key Business Findings
 
 | Business Metric | Result |
 |---|---:|
@@ -38,20 +40,24 @@ How can an e-commerce business improve sales performance, delivery efficiency an
 | Average review score | 4.09/5 |
 | Highest-revenue category | Health & Beauty |
 | Highest-revenue category sales | R$1,258,681.34 |
+| Largest late-delivery effect on reviews (rank-biserial) | [[F9]] (large) |
+| Three worst states for late delivery | [[F1]], combined late rate [[F2]]% vs national [[F8]]% |
+| Peak late-delivery month | [[F5]] |
 | Leading payment method | Credit card |
 | Credit card payment value | R$12,542,084.19 |
 
 ### Additional Insights
 
 - November 2017 recorded the highest order volume, with 7,544 orders.
-- Delivery times varied considerably across Brazilian states.
+- Late-delivery rates vary strongly by state: [[F1]] are the worst three, with a combined late rate of [[F2]]% against [[F8]]% nationally.
+- [[F6]]% of late orders receive a 1 or 2 star review, compared with [[F7]]% of on-time orders.
 - Late deliveries had an average customer review score of 2.27/5, compared with 4.29/5 for orders delivered on time or early.
 - A Mann–Whitney U test found a statistically significant difference in review-score distributions between delivery groups (p < 0.001).
 - Credit cards accounted for the largest recorded payment value.
 
 **Important interpretation:** The statistical result indicates an association between delivery performance and customer satisfaction. It does not establish causation.
 
-## 4. Tools and Technologies
+## 3. Tools and Technologies
 
 - Python
 - Pandas
@@ -64,7 +70,7 @@ How can an e-commerce business improve sales performance, delivery efficiency an
 - Excel
 - Git and GitHub
 
-## 5. Data Preparation
+## 4. Data Preparation
 
 The project uses nine related datasets covering:
 
@@ -91,41 +97,42 @@ The cleaning process included date conversion, duplicate handling, invalid value
 
 Repeated review IDs associated with different orders were preserved rather than incorrectly removed.
 
+Privacy controls were applied before anything was saved: customer and seller identifiers were pseudonymised, ZIP prefixes, the geolocation table and review free text were removed (see `data/README.md`).
+
 Cleaned datasets and the cleaning log were loaded into an SQLite database for analysis.
 
-## 6. Repository Structure
+## 5. Repository Structure
 
 ```text
-plp-capstone-A-alice-mungai/
+plp-capstone-a-alice-mungai/
 │
 ├── data/
-│   ├── olist/
-│   ├── processed/
+│   ├── olist/                  (raw CSVs: not committed, see data/README.md)
+│   ├── processed/              (generated by notebook 01: not committed)
 │   └── README.md
 │
 ├── notebooks/
-│   ├── 01_cleaning.ipynb
-│   ├── 01_olist_data_understanding.ipynb
-│   ├── 02_eda.ipynb
-│   ├── 02_olist_data_cleaning.ipynb
-│   └── 03_analysis.ipynb
+│   ├── 01_cleaning.ipynb       audit, cleaning, privacy controls, SQLite load
+│   ├── 02_eda.ipynb            univariate, bivariate, segmentation
+│   ├── 03_analysis.ipynb       SQL via pd.read_sql, KPIs, statistical test, Excel export
+│   └── archive/                early exploration notebooks (not part of the run order)
 │
 ├── src/
-│   └── cleaning.py
+│   └── cleaning.py             clean_dataframe() and apply_privacy_controls()
 │
 ├── sql/
-│   └── queries.sql
+│   └── queries.sql             nine commented queries (Q1 to Q9)
 │
 ├── reports/
-│   ├── executive_summary.md
-│   ├── executive_summary.pdf
-│   ├── visual_report.md
-│   ├── visual_report.pdf
-│   ├── slides.md
-│   ├── slides.pdf
+│   ├── executive_summary.md / .pdf
+│   ├── visual_report.md / .pdf
+│   ├── slides.md / .pdf
+│   ├── slides_outline.md       slide-by-slide outline, 7-minute story, code walk-through, panel Q&A
+│   ├── dashboard_spec.md       Looker Studio build specification
+│   ├── dashboard.png           screenshot placeholder (add after building the dashboard)
 │   └── stakeholder_summary.xlsx
 │
-├── outputs/
+├── outputs/                    charts saved by the notebooks
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -133,7 +140,7 @@ plp-capstone-A-alice-mungai/
 
 **Note:** Raw and processed datasets are excluded from GitHub. Follow `data/README.md` to obtain the dataset and prepare the project locally.
 
-## 7. How to Run the Project
+## 6. How to Run the Project
 
 ### Prerequisites
 
@@ -188,38 +195,43 @@ Run the notebooks in this order:
 2. `02_eda.ipynb` — exploratory data analysis and visualisations.
 3. `03_analysis.ipynb` — SQL analysis, KPI scorecard and statistical testing.
 
-## 8. Project Reports and Deliverables
+## 7. Project Reports and Deliverables
 
 The following reports are available in the `reports/` folder:
 
 - **Executive Summary:** `executive_summary.pdf` — business problem, key findings, recommendations and limitations.
 - **Visual Report:** `visual_report.pdf` — key performance indicators and analytical visualisations.
 - **Presentation:** `slides.pdf` — eight-slide capstone presentation.
-- **Stakeholder Workbook:** `stakeholder_summary.xlsx` — filterable KPI and business analysis tables.
+- **Stakeholder Workbook:** `stakeholder_summary.xlsx` — filterable KPI, state, month and review tables (every sheet is an Excel Table with filter buttons).
+
+- **Slide outline and script:** `slides_outline.md` — one line per slide, the seven-minute story, the three-minute code walk-through and likely panel questions.
+- **Dashboard specification:** `dashboard_spec.md` — exact charts, metrics and filters for the Looker Studio dashboard.
 
 Editable Markdown versions of the executive summary, visual report and presentation are also included.
 
-## 9. Business Recommendations
+**Dashboard:** _link to be added after publishing the Looker Studio dashboard_ (screenshot: `reports/dashboard.png`).
 
-Based on the analysis, the following actions are recommended:
+## 8. Business Recommendations
 
-1. Investigate the operational causes of late deliveries.
-2. Improve logistics planning in regions with longer delivery times.
-3. Notify customers proactively when orders experience delays.
-4. Monitor delivery performance and customer review KPIs together.
-5. Use product category revenue trends to guide sales and inventory planning.
-6. Continue monitoring payment method performance to support payment-service decisions.
+1. **Target the three worst states first ([[F1]]).** Their combined late rate is [[F2]]% against [[F8]]% nationally. Bringing them to the national rate would avoid about [[F3]] late orders in the dataset period. Success measure: late rate in these states at or below the national rate within two quarters.
+2. **Plan capacity and delivery promises for peak periods.** The late rate peaked in [[F5]]. Add buffer days to delivery estimates and agree carrier capacity before known peaks such as Black Friday. Success measure: peak-month late rate no higher than the annual average.
+3. **Notify customers proactively when an order will miss its date.** [[F6]]% of late orders receive 1 or 2 stars versus [[F7]]% of on-time orders, so an early apology and a new date give the business a chance to soften the rating. Success measure: share of 1 and 2 star reviews among late orders falling over time.
+4. **Track late rate and review score together** on one dashboard so a rise in lateness is seen as a satisfaction risk straight away.
 
-## 10. Limitations
+If the association between lateness and low reviews were fully causal, the first recommendation alone would lift the average review score by up to [[F4]] points. Treat this as an upper bound, not a forecast.
+
+## 9. Limitations
 
 - The dataset represents historical Brazilian e-commerce activity from 2016–2018.
 - The results may not reflect current e-commerce conditions.
 - Some records contain missing information and were excluded from calculations where necessary.
 - Payment records are not equivalent to unique orders because an order can have multiple payment records.
+- The data has no cost information, so the recommendations are not costed; the review-score gain is an upper bound that assumes the association is causal.
+- Customers who leave a review are not a random sample of all customers.
 - The analysis is observational; statistical association does not prove causation.
 - Findings should not be interpreted as representing the Kenyan e-commerce market.
 
-## 11. Dataset Source and Attribution
+## 10. Dataset Source and Attribution
 
 **Dataset:** Brazilian E-Commerce Public Dataset by Olist
 
@@ -234,7 +246,7 @@ The geographical scope of this project is Brazil, not Kenya.
 
 For further information about data access, licensing and privacy considerations, see `data/README.md`.
 
-## 12. Author
+## 11. Author
 
 **Alice Mungai**  
 Power Learn Project (PLP) — Data Analytics

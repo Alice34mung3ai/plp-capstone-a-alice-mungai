@@ -68,6 +68,7 @@ Sales and category analysis (revenue, top categories, sellers) is kept as suppor
 - SQL
 - Jupyter Notebook
 - Excel
+- Looker Studio
 - Git and GitHub
 
 ## 4. Data Preparation
@@ -209,7 +210,7 @@ The following reports are available in the `reports/` folder:
 
 Editable Markdown versions of the executive summary, visual report and presentation are also included.
 
-**Dashboard:** _link to be added after publishing the Looker Studio dashboard_ (screenshot: `reports/dashboard.png`).
+**Dashboard:** [Interactive Looker Studio dashboard](https://datastudio.google.com/reporting/bc811d9e-54bb-495b-8b40-a0eb739bf5cf) showing the late-delivery trend, the worst states and review scores by delivery group.
 
 ## 8. Business Recommendations
 

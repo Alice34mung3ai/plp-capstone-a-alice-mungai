@@ -214,7 +214,7 @@ Editable Markdown versions of the executive summary, visual report and presentat
 ## 8. Business Recommendations
 
 1. **Target the three worst states first ([[F1]]).** Their combined late rate is [[F2]]% against [[F8]]% nationally. Bringing them to the national rate would avoid about [[F3]] late orders in the dataset period. Success measure: late rate in these states at or below the national rate within two quarters.
-2. **Plan capacity and delivery promises for peak periods.** The late rate peaked in [[F5]]. Add buffer days to delivery estimates and agree carrier capacity before known peaks such as Black Friday. Success measure: peak-month late rate no higher than the annual average.
+2. **Plan capacity and delivery promises for peak periods.** The late rate peaked in [[F5]]. Add buffer days to delivery estimates and agree carrier capacity before known peak periods. Success measure: peak-month late rate no higher than the annual average.
 3. **Notify customers proactively when an order will miss its date.** [[F6]]% of late orders receive 1 or 2 stars versus [[F7]]% of on-time orders, so an early apology and a new date give the business a chance to soften the rating. Success measure: share of 1 and 2 star reviews among late orders falling over time.
 4. **Track late rate and review score together** on one dashboard so a rise in lateness is seen as a satisfaction risk straight away.
 

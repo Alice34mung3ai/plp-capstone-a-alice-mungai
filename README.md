@@ -40,17 +40,17 @@ Sales and category analysis (revenue, top categories, sellers) is kept as suppor
 | Average review score | 4.09/5 |
 | Highest-revenue category | Health & Beauty |
 | Highest-revenue category sales | R$1,258,681.34 |
-| Largest late-delivery effect on reviews (rank-biserial) | [[F9]] (large) |
-| Three worst states for late delivery | [[F1]], combined late rate [[F2]]% vs national [[F8]]% |
-| Peak late-delivery month | [[F5]] |
+| Largest late-delivery effect on reviews (rank-biserial) | -0.64 (large) |
+| Three worst states for late delivery | AL, MA, SE, combined late rate 18.0% vs national 6.77% |
+| Peak late-delivery month | March 2018 (19.0% late) |
 | Leading payment method | Credit card |
 | Credit card payment value | R$12,542,084.19 |
 
 ### Additional Insights
 
 - November 2017 recorded the highest order volume, with 7,544 orders.
-- Late-delivery rates vary strongly by state: [[F1]] are the worst three, with a combined late rate of [[F2]]% against [[F8]]% nationally.
-- [[F6]]% of late orders receive a 1 or 2 star review, compared with [[F7]]% of on-time orders.
+- Late-delivery rates vary strongly by state: AL, MA, SE are the worst three, with a combined late rate of 18.0% against 6.77% nationally.
+- 62.4% of late orders receive a 1 or 2 star review, compared with 9.3% of on-time orders.
 - Late deliveries had an average customer review score of 2.27/5, compared with 4.29/5 for orders delivered on time or early.
 - A Mann–Whitney U test found a statistically significant difference in review-score distributions between delivery groups (p < 0.001).
 - Credit cards accounted for the largest recorded payment value.
@@ -213,12 +213,12 @@ Editable Markdown versions of the executive summary, visual report and presentat
 
 ## 8. Business Recommendations
 
-1. **Target the three worst states first ([[F1]]).** Their combined late rate is [[F2]]% against [[F8]]% nationally. Bringing them to the national rate would avoid about [[F3]] late orders in the dataset period. Success measure: late rate in these states at or below the national rate within two quarters.
-2. **Plan capacity and delivery promises for peak periods.** The late rate peaked in [[F5]]. Add buffer days to delivery estimates and agree carrier capacity before known peak periods. Success measure: peak-month late rate no higher than the annual average.
-3. **Notify customers proactively when an order will miss its date.** [[F6]]% of late orders receive 1 or 2 stars versus [[F7]]% of on-time orders, so an early apology and a new date give the business a chance to soften the rating. Success measure: share of 1 and 2 star reviews among late orders falling over time.
+1. **Target the three worst states first (AL, MA, SE).** Their combined late rate is 18.0% against 6.77% nationally. Bringing them to the national rate would avoid about 162 late orders in the dataset period. Success measure: late rate in these states at or below the national rate within two quarters.
+2. **Plan capacity and delivery promises for peak periods.** The late rate peaked in March 2018 (19.0% late). Add buffer days to delivery estimates and agree carrier capacity before known peak periods. Success measure: peak-month late rate no higher than the annual average.
+3. **Notify customers proactively when an order will miss its date.** 62.4% of late orders receive 1 or 2 stars versus 9.3% of on-time orders, so an early apology and a new date give the business a chance to soften the rating. Success measure: share of 1 and 2 star reviews among late orders falling over time.
 4. **Track late rate and review score together** on one dashboard so a rise in lateness is seen as a satisfaction risk straight away.
 
-If the association between lateness and low reviews were fully causal, the first recommendation alone would lift the average review score by up to [[F4]] points. Treat this as an upper bound, not a forecast.
+If the association between lateness and low reviews were fully causal, the first recommendation alone would lift the average review score by up to 0.003 points. Treat this as an upper bound, not a forecast.
 
 ## 9. Limitations
 

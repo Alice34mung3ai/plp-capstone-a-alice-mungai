@@ -1,110 +1,90 @@
-# Brazilian E-Commerce Performance Analysis
+# Late Deliveries and Customer Satisfaction at Olist
 ### PLP Data Analytics Capstone
 **Presented by:** Alice Mungai
 
 ---
 
-## Slide 1: Introduction
+## Slide 1: The question
 
-**Project:** Brazilian E-Commerce Performance Analysis
+**Where and when do late deliveries happen, and what do they cost in customer satisfaction?**
 
-**Dataset:** Brazilian E-Commerce Public Dataset by Olist.
-
-**Objective:** Analyse sales performance, delivery efficiency and customer satisfaction to identify business improvement opportunities.
-
-**Tools:** Python, Pandas, SQL, SQLite, Matplotlib and SciPy.
+- Stakeholder: Head of Logistics and Customer Experience
+- Decision: which states and periods to fix first
+- Data: Olist Brazilian E-Commerce dataset, 99,441 orders, 2016 to 2018
 
 ---
 
-## Slide 2: Business Problem
+## Slide 2: Why it matters
 
-E-commerce businesses need to understand:
-
-- Which product categories generate the most revenue?
-- Which payment methods contribute most to payment value?
-- How efficiently are orders delivered?
-- How does delivery performance relate to customer satisfaction?
-
-**Goal:** Turn historical transaction data into practical business recommendations.
+- Most orders arrive on time, so the problem is easy to overlook.
+- Five questions guided the work: how late, how much it hurts reviews, which states, which months, how much could be recovered.
+- Success = specific states and months named, with a quantified target for each.
 
 ---
 
-## Slide 3: Data Preparation
+## Slide 3: Data and preparation
 
-The project used nine related datasets covering customers, orders, products, sellers, payments, reviews and other information.
-
-Data preparation included:
-
-- Auditing six data-quality dimensions.
-- Handling missing and invalid values.
-- Removing exact duplicate records where appropriate.
-- Preserving repeated review IDs linked to different orders.
-- Saving cleaned datasets and a cleaning log in SQLite.
+- 9 related tables, audited on 6 quality dimensions (completeness, validity, accuracy, consistency, uniqueness, timeliness).
+- Every cleaning step recorded in a cleaning log; clean tables loaded into SQLite.
+- Privacy: IDs pseudonymised; ZIP codes, coordinates and review text removed; only aggregates published.
 
 ---
 
-## Slide 4: Overall Business Performance
+## Slide 4: The big picture
 
 | KPI | Result |
 |---|---:|
-| Total orders | 99,441 |
 | Delivered orders | 96,478 |
-| Item revenue | R$13.59 million |
-| Average review score | 4.09/5 |
+| Late delivery rate | 6.77% |
+| Average delivery time | 12.56 days |
+| Average review score | 4.09 / 5 |
 
-**Finding:** The dataset contains substantial order activity and generally positive customer ratings.
-
----
-
-## Slide 5: Product and Payment Insights
-
-**Product performance**
-- Health and beauty was the highest-revenue category.
-- Category item revenue was approximately R$1.26 million.
-
-**Payment performance**
-- Credit cards were the most frequently recorded payment method.
-- Credit card payment value was approximately R$12.54 million.
-
-**Business implication:** Category and payment trends can support sales planning and payment-service decisions.
+Revenue (R$13.59M) is healthy; the risk is in satisfaction, not sales.
 
 ---
 
-## Slide 6: Delivery Performance
+## Slide 5: Where and when deliveries are late
 
-- Average delivery time: 12.56 days.
-- Late delivery rate: 6.77%.
-- Delivery times varied across customer states.
-
-**Recommendation:** Investigate delivery delays by region and improve logistics planning and customer communication.
+- Worst three states: **AL, MA, SE**, combined late rate **18.0%** vs **6.77%** nationally.
+- Peak: **March 2018 (19.0% late)**.
+- Chart: late rate by state (worst three highlighted) and by month with 3-month average.
 
 ---
 
-## Slide 7: Delivery and Customer Satisfaction
+## Slide 6: What lateness does to reviews
 
-| Delivery group | Average review |
-|---|---:|
-| Late | 2.27/5 |
-| On time or early | 4.29/5 |
+| Delivery group | Average review | Share of 1 to 2 star reviews |
+|---|---:|---:|
+| Late | 2.27 | 62.4% |
+| On time or early | 4.29 | 9.3% |
 
-A Mann–Whitney U test found a statistically significant difference in review-score distributions (p < 0.001).
-
-**Key insight:** Late deliveries are strongly associated with lower customer ratings.
+Mann-Whitney U: p < 0.001; effect size (rank-biserial) **-0.64**, a **large** effect. A random late review beats a random on-time review only about 18% of the time.
 
 ---
 
-## Slide 8: Recommendations and Conclusion
+## Slide 7: Recommendations
 
-**Recommended actions**
-1. Investigate the causes of late deliveries.
-2. Improve logistics in slower regions.
-3. Notify customers proactively about delays.
-4. Monitor delivery and review KPIs.
-5. Use category performance to guide business decisions.
+1. **Fix AL, MA, SE first:** bring their late rate to the national 6.77% within two quarters (about 162 fewer late orders).
+2. **Protect peaks:** extra buffer days and carrier capacity before periods like March 2018 (19.0% late).
+3. **Warn customers early** when an order will miss its date.
+4. **One dashboard** tracking late rate and review score by state and month.
 
-**Conclusion:** Delivery reliability is an important area for improvement, while sales and payment insights can support better business decisions.
+---
 
-**Limitation:** This is historical observational data from 2016–2018. Statistical association does not prove causation.
+## Slide 8: Impact and limits
 
-**Thank you.**
+- Upper-bound impact: up to **+0.003** points on the average review score from recommendation 1.
+- Association, not proof of cause; reviewers are self-selected.
+- 2016 to 2018 Brazil data; no cost data, so the programme is not yet costed.
+- Next step: split delays by seller and carrier, then cost the fix.
 
+---
+
+## Slide 9: Code walk-through (3 minutes)
+
+- `src/cleaning.py`: reusable cleaning function, cleaning log, privacy controls.
+- `notebooks/01`: six-dimension audit, SQLite load.
+- `sql/queries.sql`: nine commented queries (JOIN, HAVING, window functions).
+- `notebooks/03`: `pd.read_sql`, KPI scorecard, Mann-Whitney test with effect size.
+
+**Thank you. Questions?**
